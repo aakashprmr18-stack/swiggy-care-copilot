@@ -269,6 +269,23 @@ def main():
              "threshold for the under-served group, picked by cross-validation on the training part, or "
              "re-weighting Tier-2 training rows so the model learns them as well as Metro.\n")
 
+    extra_rows = []
+    age_band = pd.cut(te["customer_age"], [0, 30, 45, 200], labels=["age <= 30", "age 31-45", "age > 45"]).astype(str)
+    for col, series in [("membership_level", te["membership_level"]), ("payment_mode", te["payment_mode"]),
+                        ("age band", age_band), ("weather", te["weather"])]:
+        for g in sorted(series.unique()):
+            msk = (series == g).to_numpy()
+            yt, yp = yte.to_numpy()[msk], pred_c[msk]
+            extra_rows.append({"attribute": col, "group": g, "test orders": int(msk.sum()),
+                               "actual refunds": int(yt.sum()), "share predicted risky": yp.mean(),
+                               "recall": recall_score(yt, yp) if yt.sum() else float("nan"),
+                               "precision": precision_score(yt, yp, zero_division=0)})
+    t.append("### Other groups (informational, same model and threshold)\n")
+    t.append("The brief asks for Metro versus Tier-2; the same three measures are shown for the other attributes "
+             "in the data so that no group is left unchecked. Groups with few actual refunds are very noisy.\n")
+    t.append(md_table(pd.DataFrame(extra_rows), index=False))
+    t.append("")
+
     # ---------------------------------------------------------- 9. versioning
     best_untuned = untuned[best_untuned_name]
     joblib.dump(best_untuned, os.path.join(MODELS, "model_v1.pkl"))
@@ -299,6 +316,16 @@ def main():
              "`predict_batch`.\n")
     text = "\n".join(t)
     write(REPORT, text)
+    from src.summary import record
+    record("part_b", {"champion": champ_name, "baseline": best_untuned_name,
+                      "cv_auc_champion": float(tuned[champ_name].best_score_),
+                      "cv_auc_baseline": float(cv_untuned[best_untuned_name]),
+                      "test_at_0.5": {k: float(v) for k, v in v2m_05.items()},
+                      "test_at_threshold": {k: float(v) for k, v in v2m.items()}, "threshold": best_thr,
+                      "cost_at_threshold_inr": int(thr_df.loc[best_thr, "total_cost_inr"]),
+                      "baseline_test": {k: float(v) for k, v in v1m.items()},
+                      "fairness": {g: {c: float(fair.loc[g, c]) for c in fair.columns} for g in fair.index},
+                      "fairness_gaps": {k: float(v) for k, v in gaps.items()}})
     print(text)
 
 

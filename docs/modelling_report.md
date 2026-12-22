@@ -178,6 +178,25 @@ Champion at `RISK_THRESHOLD` = 0.2, test set.
 
 The 0.10 cut-off is my own rule of thumb for an indicative check. **Gaps are indicative only:** Tier-2 has 166 test orders and only 18 actual refunds, so a single order moves its recall a lot. Part of any gap in the flagged share is not bias: Tier-2 orders really are later (the generator adds 7 minutes of delay) and really are refunded more often (13.1 versus 10.1 percent), so a fair model should flag them more. If a gap were unacceptable, one concrete mitigation to try is a separate threshold for the under-served group, picked by cross-validation on the training part, or re-weighting Tier-2 training rows so the model learns them as well as Metro.
 
+### Other groups (informational, same model and threshold)
+
+The brief asks for Metro versus Tier-2; the same three measures are shown for the other attributes in the data so that no group is left unchecked. Groups with few actual refunds are very noisy.
+
+| attribute | group | test orders | actual refunds | share predicted risky | recall | precision |
+|---|---|---|---|---|---|---|
+| membership_level | Basic | 133 | 15 | 0.1128 | 0.3333 | 0.3333 |
+| membership_level | Gold | 446 | 43 | 0.1054 | 0.5116 | 0.4681 |
+| membership_level | Silver | 221 | 27 | 0.1538 | 0.4444 | 0.3529 |
+| payment_mode | Card | 137 | 11 | 0.1168 | 0.3636 | 0.25 |
+| payment_mode | Cash on Delivery | 154 | 16 | 0.1104 | 0.625 | 0.5882 |
+| payment_mode | UPI | 423 | 49 | 0.1253 | 0.4082 | 0.3774 |
+| payment_mode | Wallet | 86 | 9 | 0.1163 | 0.5556 | 0.5 |
+| age band | age 31-45 | 268 | 32 | 0.1381 | 0.5312 | 0.4595 |
+| age band | age <= 30 | 199 | 24 | 0.1206 | 0.4583 | 0.4583 |
+| age band | age > 45 | 333 | 29 | 0.1051 | 0.3793 | 0.3143 |
+| weather | Clear | 640 | 61 | 0.0875 | 0.4098 | 0.4464 |
+| weather | Rain | 160 | 24 | 0.25 | 0.5833 | 0.35 |
+
 ## 9. Versioning
 
 - `models/model_v1.pkl`: best untuned baseline by CV AUC = **logistic regression** (CV AUC 0.7640; test AUC 0.7908).
