@@ -249,6 +249,11 @@ def main():
     t.append("8. The ticket classifier (Part C) is similar: it generalises over wording from labelled examples, "
              "which is learning rather than lookup.\n")
     write(REPORT, "\n".join(t))
+    from src.summary import record
+    record("part_d", {"hit1": h1, "hit3": h3, "n_questions": 12, "min_score": llm.MIN_SCORE,
+                      "correct_policy": int(correct), "refused_out_of_scope": int(refused),
+                      "wrongly_refused_in_scope": int(wrong_refusals), "n_section_chunks": len(sec),
+                      "n_fixed_chunks": len(fix)})
     print("\n".join(t))
 
 

@@ -149,6 +149,9 @@ def main():
     t.append("- Both use the same code path, so a score never depends on the mode. Late-delivery compensation "
              "and policy answers are always real time; reporting and retraining data pulls are batch.\n")
     write(REPORT, "\n".join(t))
+    from src.summary import record
+    record("part_f", {"predict_one_ms": 1000 * one_total / 100, "batch_total_s": batch_total,
+                      "batch_ms_per_order": 1000 * batch_total / len(df), "max_diff_one_vs_batch": float(d20)})
     print("\n".join(t[-25:]))
 
 

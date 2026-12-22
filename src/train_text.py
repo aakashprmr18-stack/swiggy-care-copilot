@@ -295,6 +295,9 @@ def main():
     t.append("Check: `classify_ticket(\"my order has not arrived and it is late\")` returns "
              f"`{T.classify_ticket('my order has not arrived and it is late', method=chosen)}`.\n")
     write(REPORT, "\n".join(t))
+    from src.summary import record
+    record("part_c", {"tfidf_macro_f1": float(f1_1), "mlp_macro_f1": float(f1_2), "chosen": chosen,
+                      "tfidf_errors": int((p1 != yte).sum()), "mlp_errors": int((p2 != yte).sum())})
     print("\n".join(t))
 
 

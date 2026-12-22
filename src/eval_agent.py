@@ -187,6 +187,9 @@ def main():
     t.append("8. The price of splitting is more hand-offs, more latency and more places for context to be lost, so "
              "it is only worth it when a single prompt and rule table stop being manageable.\n")
     write(REPORT, "\n".join(t))
+    from src.summary import record
+    record("part_e", {"scenarios_matching": sum(r["matches"] == "yes" for r in rows), "scenarios_total": len(rows),
+                      "session_checks_passed": sum(ok for _, ok in checks), "session_checks_total": len(checks)})
     print("\n".join(t))
     print("\nCHECKS:", [(c, ok) for c, ok in checks if not ok] or "all passed")
 
