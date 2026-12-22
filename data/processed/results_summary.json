@@ -77,5 +77,11 @@
     "scenarios_total": 8,
     "session_checks_passed": 12,
     "session_checks_total": 12
+  },
+  "part_f": {
+    "batch_ms_per_order": 0.00904048475001673,
+    "batch_total_s": 0.03616193900006692,
+    "max_diff_one_vs_batch": 0.0,
+    "predict_one_ms": 12.306977020000431
   }
 }
