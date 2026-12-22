@@ -71,5 +71,11 @@
     "n_section_chunks": 12,
     "refused_out_of_scope": 3,
     "wrongly_refused_in_scope": 0
+  },
+  "part_e": {
+    "scenarios_matching": 8,
+    "scenarios_total": 8,
+    "session_checks_passed": 12,
+    "session_checks_total": 12
   }
 }
