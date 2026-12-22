@@ -80,6 +80,15 @@ def train_mlp(Xtr, ytr, Xte, yte, epochs=200, lr=1e-3, weight_decay=1e-4, hidden
     return net, history, pred
 
 
+def fit_tfidf(texts, labels):
+    """TF-IDF (word 1-2-grams) + logistic regression; C picked by 5-fold CV macro-F1 on the given (training) texts."""
+    pipe = Pipeline([("tfidf", TfidfVectorizer(preprocessor=T.preprocess_text, ngram_range=(1, 2), sublinear_tf=True)),
+                     ("lr", LogisticRegression(max_iter=3000, random_state=RS))])
+    gs = GridSearchCV(pipe, {"lr__C": [1, 10, 100]}, cv=StratifiedKFold(5, shuffle=True, random_state=RS),
+                      scoring="f1_macro", n_jobs=1).fit(texts, labels)
+    return gs.best_estimator_, gs
+
+
 def get_embeddings(df):
     if os.path.exists(EMB_PATH):
         emb = np.load(EMB_PATH)
@@ -175,11 +184,7 @@ def main():
     tr_idx, te_idx = train_test_split(idx, test_size=0.2, random_state=RS, stratify=tk.category)
     Xtr_txt, Xte_txt = tk.ticket_text.iloc[tr_idx].tolist(), tk.ticket_text.iloc[te_idx].tolist()
     ytr, yte = tk.category.iloc[tr_idx].to_numpy(), tk.category.iloc[te_idx].to_numpy()
-    pipe = Pipeline([("tfidf", TfidfVectorizer(preprocessor=T.preprocess_text, ngram_range=(1, 2), sublinear_tf=True)),
-                     ("lr", LogisticRegression(max_iter=3000, random_state=RS))])
-    gs = GridSearchCV(pipe, {"lr__C": [1, 10, 100]}, cv=StratifiedKFold(5, shuffle=True, random_state=RS),
-                      scoring="f1_macro", n_jobs=1).fit(Xtr_txt, ytr)
-    pipe = gs.best_estimator_            # vectoriser and model were fitted on the 720 training tickets only
+    pipe, gs = fit_tfidf(Xtr_txt, ytr)   # vectoriser and model are fitted on the 720 training tickets only
     joblib.dump(pipe, T.TFIDF_MODEL)
     p1 = pipe.predict(Xte_txt)
     tab1, f1_1 = per_class_table(yte, p1)
