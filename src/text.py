@@ -23,7 +23,7 @@ CATEGORIES = ["app_or_account", "food_quality", "late_delivery", "payment_failur
               "wrong_or_missing_item"]
 
 # Router used by classify_ticket: "tfidf" or "mlp" (chosen in docs/text_report.md section 6).
-CHOSEN_CLASSIFIER = "tfidf"
+CHOSEN_CLASSIFIER = "mlp"
 
 # Negations stay: "payment not confirmed" must not become "payment confirmed".
 STOP_WORDS = frozenset(ENGLISH_STOP_WORDS) - {"not", "no", "never", "cannot", "nothing", "nobody"}

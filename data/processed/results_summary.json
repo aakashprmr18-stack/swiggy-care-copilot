@@ -45,5 +45,12 @@
       "roc_auc": 0.7957959687371452
     },
     "threshold": 0.2
+  },
+  "part_c": {
+    "chosen": "mlp",
+    "mlp_errors": 4,
+    "mlp_macro_f1": 0.9778657651816863,
+    "tfidf_errors": 7,
+    "tfidf_macro_f1": 0.9612006421536847
   }
 }
