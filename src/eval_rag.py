@@ -52,7 +52,17 @@ GAP = {
     12: "the query says \"nobody solved my issue for three days\", the policy says \"ticket unresolved for 48 hours is escalated\"",
 }
 # Filled in after reading the results: reasons for semantic retrieval misses (question number -> reason).
-SEMANTIC_MISS_REASON = {}
+SEMANTIC_MISS_REASON = {
+    1: ("P04 (food complaints, cosine 0.433) outranked P01 (0.362). The question describes the situation in everyday "
+        "words (\"food\", \"reached after an hour\", \"wait\"), and P04 also talks about food and \"1 hour\", whereas P01 "
+        "states the rule as numbers and jargon (\"30 minutes or more after the promised ETA\", \"credit\"). The correct "
+        "policy is still second, so hit@3 is correct."),
+    12: ("P03 (0.320) and P10 (0.298) outranked P12, which is not in the top three. P12 is short and abstract "
+         "(\"unresolved for 48 hours\", \"senior care executive\"), while the question says \"nobody solved my issue for "
+         "three days, who do I talk to\"; matching \"three days\" to \"48 hours\" and \"who do I talk to\" to "
+         "\"escalated to a senior executive\" needs reasoning that a small embedding model does not do, so it matched "
+         "the generic complaint wording of other policies."),
+}
 
 
 def mid_word_examples(chunks, n=3):
@@ -96,8 +106,8 @@ def main():
     for c, how in mid_word_examples(fix):
         t.append(f"- `{c['id']}` {how} mid-word: `{c['text']!r}`")
     t.append("\nA chunk that starts or ends inside a word or sentence loses its meaning on its own: the first words "
-             "are a fragment with no subject (\"aced.\" instead of \"... replaced.\"), a rule can be split from its "
-             "number or condition (\"within 6\" / \"0 seconds\"), and two policies can share one chunk, so the "
+             "are a fragment with no subject (\"aced.\" instead of \"... replaced.\"), a phrase is cut in two "
+             "(\"original paym\" in F01 and \"ent method\" in F02), and two policies can share one chunk, so the "
              "embedding is a blend of unrelated rules.\n")
 
     # ----------------------------------------------------- 2 embeddings, cosine

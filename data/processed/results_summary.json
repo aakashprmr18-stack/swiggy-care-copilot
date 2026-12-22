@@ -52,5 +52,24 @@
     "mlp_macro_f1": 0.9778657651816863,
     "tfidf_errors": 7,
     "tfidf_macro_f1": 0.9612006421536847
+  },
+  "part_d": {
+    "correct_policy": 10,
+    "hit1": {
+      "fixed": 10,
+      "keyword": 5,
+      "section": 10
+    },
+    "hit3": {
+      "fixed": 11,
+      "keyword": 8,
+      "section": 11
+    },
+    "min_score": 0.22,
+    "n_fixed_chunks": 15,
+    "n_questions": 12,
+    "n_section_chunks": 12,
+    "refused_out_of_scope": 3,
+    "wrongly_refused_in_scope": 0
   }
 }

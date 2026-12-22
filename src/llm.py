@@ -15,7 +15,7 @@ MAX_WORDS = 80
 
 # Minimum top-1 cosine score for the context to count as sufficient. Chosen from the evidence in
 # docs/rag_report.md (section 6): it separates the 12 in-scope from the 3 out-of-scope questions.
-MIN_SCORE = 0.30
+MIN_SCORE = 0.22
 
 
 def _template():
